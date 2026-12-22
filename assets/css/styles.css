@@ -695,7 +695,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 
 .site-footer { background: var(--ink); color: rgba(255, 255, 255, 0.82); padding-block: clamp(48px, 6vw, 72px) 32px; }
 .footer-grid { display: grid; gap: clamp(28px, 4vw, 48px); }
-.site-footer h4 {
+.site-footer h3 {
   font-size: 1rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
