@@ -27,7 +27,7 @@
 
   --pad-section: clamp(72px, 8vw, 112px);
   --gutter: clamp(16px, 4vw, 40px);
-  --bar-h: 0px;
+  --bar-h: 84px;
 }
 
 * { box-sizing: border-box; }
@@ -880,7 +880,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 .hero__media img { object-position: 62% 58%; }
 
 @media (max-width: 899px) {
-  .hero__media img { height: clamp(200px, 31svh, 290px); }
+  .hero__media img { height: clamp(170px, 22svh, 230px); }
   .hero__panel { padding-block: 24px 36px; }
   .hero__eyebrow { margin-bottom: 10px; }
 }
