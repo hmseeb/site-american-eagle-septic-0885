@@ -790,7 +790,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
   .brand { margin-right: 10px; }
   .site-nav { margin-right: auto; }
 
-  .hero { display: flex; align-items: center; min-height: min(86svh, 760px); margin-top: calc(-1 * var(--header-h, 86px)); padding-top: var(--header-h, 86px); }
+  .hero { display: flex; align-items: center; min-height: 100svh; margin-top: calc(-1 * var(--header-h, 86px)); padding-top: var(--header-h, 86px); }
   .hero__media {
     position: absolute;
     top: 0; right: 0; bottom: 0;
@@ -894,7 +894,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 .step { padding: clamp(22px, 2.4vw, 30px); gap: 20px; }
 
 @media (min-width: 900px) {
-  .hero { min-height: min(92svh, 820px); }
+  .hero { min-height: 100svh; }
   .area__media--sticky { position: sticky; top: 108px; }
   .area__media--sticky img { height: clamp(420px, 44vw, 640px); }
   .head-row__aside { display: flex; justify-content: flex-end; align-items: center; align-self: center; }
