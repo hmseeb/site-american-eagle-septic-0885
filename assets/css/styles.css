@@ -1024,3 +1024,13 @@ figure.review { margin: 0; }
   .hero__eyebrow { margin-bottom: 10px; }
   .hero__sub { margin-bottom: 18px; }
 }
+
+/* ---------------------------------------- chat bubbles clear the call bar */
+/* The fixed mobile call bar owns the bottom strip below 900px, so lift the
+   LeadrVision chat and voice bubbles above it; otherwise they sit on top of
+   the "Free estimate" button and swallow its taps. */
+@media (max-width: 899.98px) {
+  body > .lv-widget-bubble {
+    bottom: calc(88px + env(safe-area-inset-bottom)) !important;
+  }
+}
