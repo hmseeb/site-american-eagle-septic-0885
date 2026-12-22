@@ -1,14 +1,14 @@
 /* ==========================================================================
    American Eagle Septic — site styles
-   Palette: navy ink #1d3557 / surface #f8f5ee / signal red #d62828 (actions only)
+   Palette: pure white / deep navy #122744 / eagle red #d62828 (bands and actions)
    ========================================================================== */
 
 :root {
   --ink: #1d3557;
   --ink-deep: #122744;
   --ink-soft: #46566f;
-  --surface: #f8f5ee;
-  --surface-tint: #efeade;
+  --surface: #ffffff;
+  --surface-tint: #eef2f7;
   --white: #ffffff;
   --action: #d62828;
   --action-dark: #b31f1f;
@@ -16,9 +16,9 @@
 
   --radius-pill: 999px;
   --radius-btn: 14px;
-  --radius-card: 20px;
-  --radius-field: 16px;
-  --radius-photo: 24px;
+  --radius-card: 14px;
+  --radius-field: 12px;
+  --radius-photo: 14px;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -8px rgb(0 0 0 / 0.12);
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.05), 0 28px 60px -22px rgb(18 39 68 / 0.38);
 
@@ -181,10 +181,10 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(248, 245, 238, 0.86);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 1px 0 rgba(29, 53, 87, 0.1);
+  box-shadow: 0 2px 0 rgba(29, 53, 87, 0.14);
 }
 
 .header-bar {
@@ -204,9 +204,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 .brand__mark {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
+  width: 66px;
+  height: 66px;
+  border-radius: 14px;
   background: #fff;
   box-shadow: var(--shadow-soft);
   padding: 3px;
@@ -396,7 +396,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 /* ------------------------------------------------------------ bento tiles */
 
 .bento { display: grid; gap: 24px; }
-.bento > .tile { border-radius: 20px; box-shadow: 0 12px 32px -8px rgb(0 0 0 / .12); }
+.bento > .tile { border-radius: var(--radius-card); box-shadow: 0 12px 32px -8px rgb(0 0 0 / .12); }
 
 .tile {
   position: relative;
@@ -622,7 +622,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
   font-family: var(--body);
   font-size: 1rem;
   color: var(--ink);
-  background: var(--surface);
+  background: var(--surface-tint);
   border: 2px solid transparent;
   border-radius: var(--radius-field);
   padding: 14px 16px;
@@ -729,7 +729,8 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
   display: flex;
   gap: 10px;
   padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(248, 245, 238, 0.95);
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid var(--line);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   box-shadow: 0 -8px 28px -14px rgba(18, 39, 68, 0.5);
@@ -826,7 +827,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 .brand__name { font-size: clamp(1.02rem, 3.6vw, 1.22rem); }
 @media (max-width: 599px) {
   .brand__tag { display: none; }
-  .brand__mark { width: 46px; height: 46px; border-radius: 14px; }
+  .brand__mark { width: 56px; height: 56px; border-radius: 12px; }
 }
 
 .closing--type .closing__inner { padding-block: 0; }
@@ -905,3 +906,118 @@ figure.review { margin: 0; }
   text-transform: uppercase;
 }
 .chip--light { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+/* =========================================================================
+   Bolder American palette — white, deep navy, eagle red
+   ========================================================================= */
+
+/* slim full-width red emergency bar, above the sticky header */
+.emerg-bar { background: var(--action); color: #fff; }
+.emerg-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2.6vw, 22px);
+  min-height: 38px;
+  padding-block: 7px;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: clamp(0.74rem, 2.6vw, 0.98rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.emerg-bar__txt, .emerg-bar__tel { white-space: nowrap; }
+.emerg-bar__tel {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-flex;
+  align-items: center;
+}
+.emerg-bar__tel:hover { text-decoration: none; }
+
+/* full-width red band */
+.band--red { background: var(--action); color: #fff; }
+.band--red h2, .band--red h3, .band--red p, .band--red .lede, .band--red a { color: #fff; }
+.band--red .phone-big svg { fill: #fff; }
+.band--red .ticks li::before { background: #fff; }
+.band--red .chip--light { background: #fff; color: var(--action-dark); }
+.band--red .btn--call {
+  background: #fff;
+  color: var(--action-dark);
+  box-shadow: 0 10px 26px -12px rgba(0, 0, 0, 0.6);
+}
+.band--red .btn--call:hover { background: #eef2f7; }
+.band--red .btn--ghost-light { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fff; }
+.band--red .btn--ghost-light:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* navy bands: keep every piece of text readable on the deep navy */
+.band--dark .split__text p,
+.band--dark .tile__body p,
+.band--dark .section-head p,
+.band--dark .head-row p { color: rgba(255, 255, 255, 0.86); }
+.band--dark .area__badge { color: #fff; }
+
+/* white cards keep their dark type when they sit on a navy band */
+.band--dark .contact-list p,
+.band--dark .contact-list a,
+.band--dark .step h3,
+.band--dark .review p,
+.band--dark .review blockquote,
+.band--dark .form-card p,
+.band--dark .form-card label { color: var(--ink); }
+.band--dark .step p,
+.band--dark .contact-list .k,
+.band--dark .review figcaption,
+.band--dark .form-note { color: var(--ink-soft); }
+
+/* statement line: solid navy by default */
+.statement { background: var(--ink-deep); }
+.statement p { color: #fff; }
+.statement--light { background: #fff; }
+.statement--light p { color: var(--ink); }
+
+/* white cards sitting on white get a hairline instead of a cream background */
+.tile, .step, .review, .form-card, .contact-list div, .rating { border: 1px solid var(--line); }
+.tile--fact { border-color: transparent; }
+.band--dark .step, .band--dark .review, .band--dark .form-card,
+.band--dark .contact-list div, .band--dark .rating { border-color: transparent; }
+
+/* ---- hero: one large field photo, nothing covering the crew or the truck ---- */
+.hero { background: #fff; }
+.hero__media img {
+  height: clamp(250px, 36svh, 340px);
+  object-position: 55% 55%;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+@media (min-width: 900px) {
+  .hero { display: block; min-height: 0; margin-top: 0; padding-top: 0; }
+  .hero__media { position: static; width: 100%; border-bottom-left-radius: 0; }
+  .hero__media img { height: clamp(330px, 48svh, 560px); border-radius: 0; object-position: 50% 52%; }
+  .hero__panel {
+    width: 100%;
+    margin-left: 0;
+    background: #fff;
+    border-radius: 0;
+    box-shadow: none;
+    padding: clamp(28px, 2.8vw, 40px) 0 clamp(34px, 3.6vw, 48px);
+  }
+}
+@media (min-width: 1100px) { .hero__panel { width: 100%; } }
+
+/* first screen: keep the call and estimate buttons in view under the big photo */
+.hero__media img { height: clamp(235px, 34svh, 330px); }
+@media (max-width: 899px) {
+  .hero__media img { height: clamp(235px, 34svh, 330px); }
+  .hero__panel { padding-block: 16px 32px; }
+  .hero__eyebrow { margin-bottom: 8px; }
+  .hero__sub { margin-bottom: 16px; }
+}
+@media (min-width: 900px) {
+  .hero__media img { height: clamp(320px, 45svh, 560px); }
+  .hero__panel { padding: clamp(18px, 1.8vw, 26px) 0 clamp(32px, 3.4vw, 46px); }
+  .hero__eyebrow { margin-bottom: 10px; }
+  .hero__sub { margin-bottom: 18px; }
+}
