@@ -25,7 +25,7 @@
   --head: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
   --body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
-  --pad-section: clamp(72px, 8vw, 112px);
+  --pad-section: clamp(64px, 7vw, 96px);
   --gutter: clamp(16px, 4vw, 40px);
   --bar-h: 0px;
 }
@@ -286,7 +286,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ------------------------------------------------------------------- hero */
 
-.hero { position: relative; background: var(--surface); }
+.hero { position: relative; background: var(--surface); padding-block: 0; }
 
 .hero__media { position: relative; }
 
@@ -366,7 +366,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* --------------------------------------------------------------- sections */
 
-section { position: relative; }
+section { position: relative; padding: var(--pad-section) 0; }
+section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 
 .band { padding-block: var(--pad-section); }
 .band--tint { background: var(--surface-tint); }
@@ -508,7 +509,7 @@ section { position: relative; }
 /* -------------------------------------------------------- statement line */
 
 .statement {
-  padding-block: clamp(64px, 8vw, 110px);
+  padding-block: var(--pad-section);
   background: var(--surface);
   text-align: center;
 }
@@ -683,7 +684,9 @@ section { position: relative; }
   position: absolute; inset: 0;
   background: linear-gradient(100deg, rgba(18, 39, 68, 0.96) 0%, rgba(18, 39, 68, 0.9) 42%, rgba(18, 39, 68, 0.35) 72%, rgba(18, 39, 68, 0.12) 100%);
 }
-.closing__inner { position: relative; padding-block: clamp(72px, 9vw, 120px); }
+.closing__inner { position: relative; padding-block: var(--pad-section); }
+/* standalone closing section: the section padding already supplies the rhythm */
+.closing:not(.band) .closing__inner { padding-block: 0; }
 .closing h2 { font-size: clamp(2.2rem, 5.4vw, 3.8rem); max-width: 18ch; }
 .closing p { max-width: 44ch; color: rgba(255, 255, 255, 0.86); font-size: clamp(1.04rem, 1.5vw, 1.2rem); }
 .closing .actions { margin-top: 28px; }
@@ -827,8 +830,6 @@ section { position: relative; }
 }
 
 .closing--type .closing__inner { padding-block: 0; }
-.band + .statement { padding-top: clamp(44px, 5vw, 76px); }
-.statement + .band--tint, .statement + .band { padding-top: clamp(48px, 6vw, 84px); }
 
 /* --------------------------------------------- refinements after review */
 
