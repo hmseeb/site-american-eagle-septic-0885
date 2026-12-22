@@ -25,9 +25,9 @@
   --head: "Roboto Condensed", "Arial Narrow", Arial, sans-serif;
   --body: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 
-  --pad-section: clamp(72px, 8vw, 112px);
+  --pad-section: clamp(64px, 7vw, 96px);
   --gutter: clamp(16px, 4vw, 40px);
-  --bar-h: 84px;
+  --bar-h: 0px;
 }
 
 * { box-sizing: border-box; }
@@ -416,8 +416,6 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 .tile__body p { color: var(--ink-soft); margin: 0; }
 .tile__body .textlink { margin-top: auto; align-self: flex-start; }
 
-.bento + .actions { margin-top: clamp(28px, 3vw, 40px); }
-
 .tile--fact {
   background: var(--ink);
   color: #fff;
@@ -436,30 +434,6 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 .tile--fact span { color: rgba(255, 255, 255, 0.82); font-size: 0.99rem; }
 .tile--fact:hover { transform: none; }
 
-/* one navy panel carrying the three facts, divided inside */
-.factpanel {
-  background: var(--ink);
-  color: #fff;
-  border-radius: 20px;
-  box-shadow: 0 12px 32px -8px rgb(0 0 0 / .12);
-  display: grid;
-  padding: 32px;
-}
-.factpanel__item + .factpanel__item {
-  border-top: 1px solid rgb(255 255 255 / .14);
-  margin-top: 24px;
-  padding-top: 24px;
-}
-.factpanel__item strong {
-  display: block;
-  font-family: var(--head);
-  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
-  line-height: 1.05;
-  letter-spacing: -0.01em;
-  margin-bottom: 8px;
-}
-.factpanel__item span { color: rgba(255, 255, 255, 0.82); font-size: 0.99rem; display: block; }
-
 /* ------------------------------------------------------- alternating rows */
 
 .split {
@@ -477,7 +451,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
   box-shadow: var(--shadow-soft);
 }
 
-.split__text h3 { font-size: clamp(1.75rem, 2.4vw, 2.25rem); line-height: 1.12; margin-bottom: 14px; }
+.split__text h3 { margin-bottom: 14px; }
 .split__text p { color: var(--ink-soft); }
 
 .ticks { display: grid; gap: 12px; margin: 22px 0 26px; }
@@ -770,15 +744,6 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
   .bento > .tile--lead:nth-child(1) { grid-column: span 7; }
   .bento > .tile--lead:nth-child(2) { grid-column: span 5; }
   .bento > .tile--fact { grid-column: span 4; }
-  .bento > .factpanel { grid-column: 1 / -1; grid-template-columns: repeat(3, 1fr); }
-  .factpanel__item + .factpanel__item {
-    border-top: 0;
-    border-left: 1px solid rgb(255 255 255 / .14);
-    margin-top: 0;
-    padding-top: 0;
-    padding-left: 32px;
-  }
-  .factpanel__item:not(:last-child) { padding-right: 32px; }
   .reviews { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -792,7 +757,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
   .brand { margin-right: 10px; }
   .site-nav { margin-right: auto; }
 
-  .hero { display: flex; align-items: center; min-height: 100svh; margin-top: calc(-1 * var(--header-h, 86px)); padding-top: var(--header-h, 86px); }
+  .hero { display: flex; align-items: center; min-height: min(86svh, 760px); margin-top: calc(-1 * var(--header-h, 86px)); padding-top: var(--header-h, 86px); }
   .hero__media {
     position: absolute;
     top: 0; right: 0; bottom: 0;
@@ -880,7 +845,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 .hero__media img { object-position: 62% 58%; }
 
 @media (max-width: 899px) {
-  .hero__media img { height: clamp(170px, 22svh, 230px); }
+  .hero__media img { height: clamp(200px, 31svh, 290px); }
   .hero__panel { padding-block: 24px 36px; }
   .hero__eyebrow { margin-bottom: 10px; }
 }
@@ -896,7 +861,7 @@ section > :last-child, section > .container > :last-child { margin-bottom: 0; }
 .step { padding: clamp(22px, 2.4vw, 30px); gap: 20px; }
 
 @media (min-width: 900px) {
-  .hero { min-height: 100svh; }
+  .hero { min-height: min(92svh, 820px); }
   .area__media--sticky { position: sticky; top: 108px; }
   .area__media--sticky img { height: clamp(420px, 44vw, 640px); }
   .head-row__aside { display: flex; justify-content: flex-end; align-items: center; align-self: center; }
