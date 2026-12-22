@@ -394,7 +394,8 @@ section { position: relative; }
 
 /* ------------------------------------------------------------ bento tiles */
 
-.bento { display: grid; gap: 18px; }
+.bento { display: grid; gap: 24px; }
+.bento > .tile { border-radius: 20px; box-shadow: 0 12px 32px -8px rgb(0 0 0 / .12); }
 
 .tile {
   position: relative;
@@ -735,7 +736,10 @@ section { position: relative; }
 /* --------------------------------------------------------------- desktop */
 
 @media (min-width: 600px) {
-  .bento { grid-template-columns: repeat(2, 1fr); }
+  .bento { grid-template-columns: repeat(12, 1fr); }
+  .bento > .tile--lead:nth-child(1) { grid-column: span 7; }
+  .bento > .tile--lead:nth-child(2) { grid-column: span 5; }
+  .bento > .tile--fact { grid-column: span 4; }
   .reviews { grid-template-columns: repeat(2, 1fr); }
 }
 
@@ -772,9 +776,7 @@ section { position: relative; }
     box-shadow: 0 2px 4px rgb(0 0 0 / 0.04), 0 36px 70px -30px rgba(18, 39, 68, 0.5);
   }
 
-  .bento { grid-template-columns: repeat(6, 1fr); grid-auto-rows: auto; gap: 22px; }
-  .tile--lead { grid-column: span 3; }
-  .tile--fact { grid-column: span 2; }
+  .bento { grid-auto-rows: auto; }
 
   .split { grid-template-columns: 1fr 1fr; align-items: center; }
   .split--reverse .split__media { order: 2; }
