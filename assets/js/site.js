@@ -52,6 +52,14 @@
     }
   });
 
+  /* one phone number we can call back: 10 digits, or a country code, with an optional extension */
+  function validPhone(value) {
+    var number = value.trim().replace(/[\s,;]*(?:extension|ext\.?|x|#)\s*\d{1,6}$/i, '');
+    if (!/^\+?[\d\s().\-]+$/.test(number)) { return false; }
+    var digits = number.replace(/\D/g, '');
+    return number.charAt(0) === '+' ? /^[1-9]\d{9,14}$/.test(digits) : /^1?\d{10}$/.test(digits);
+  }
+
   function initForm(form, showSubmitted) {
     var pageField = form.querySelector('input[name="_page"]');
     if (pageField) { pageField.value = window.location.href; }
@@ -66,27 +74,48 @@
 
     if (showSubmitted && status) { setStatus('ok', OK_TEXT); }
 
+    var name = form.elements.name;
+    var phone = form.elements.phone;
+    var sending = false;
+
+    function check() {
+      name.setCustomValidity(!name.value || /\p{L}/u.test(name.value) ? '' : 'Please enter your name.');
+      phone.setCustomValidity(!phone.value || validPhone(phone.value) ? '' : 'Please enter one full phone number, with area code.');
+    }
+
+    function lock(on) {
+      for (var i = 0; i < form.elements.length; i++) { form.elements[i].disabled = on; }
+    }
+
+    form.addEventListener('input', function () {
+      check();
+      if (status) { status.className = 'form-status'; status.textContent = ''; }
+    });
+
     form.addEventListener('submit', function (event) {
       if (!window.fetch || !window.FormData) { return; }
-      if (typeof form.reportValidity === 'function' && !form.reportValidity()) { return; }
-
       event.preventDefault();
+      if (sending) { return; }
+      check();
+      if (!form.reportValidity()) { return; }
 
       var button = form.querySelector('button[type="submit"]');
       var label = button ? button.textContent : '';
-      if (button) { button.disabled = true; button.textContent = 'Sending…'; }
+      if (button) { button.textContent = 'Sending…'; }
 
       var data = new FormData(form);
       data.set('_page', window.location.href);
+      sending = true;
+      lock(true);
 
       fetch(ENDPOINT, {
         method: 'POST',
         body: data,
         headers: { 'Accept': 'application/json' }
       }).then(function (response) {
-        return response.json().catch(function () { return { ok: response.ok }; });
-      }).then(function (result) {
-        if (result && result.ok) {
+        return response.json().then(function (result) { return response.ok && result && result.ok === true; });
+      }).then(function (saved) {
+        if (saved) {
           form.reset();
           setStatus('ok', OK_TEXT);
           if (status && typeof status.scrollIntoView === 'function') {
@@ -98,7 +127,9 @@
       }).catch(function () {
         setStatus('err', 'That did not send. Please call (346) 218-2590 and we will take your details.');
       }).then(function () {
-        if (button) { button.disabled = false; button.textContent = label; }
+        sending = false;
+        lock(false);
+        if (button) { button.textContent = label; }
       });
     });
   }
