@@ -36,19 +36,9 @@
     if (document.readyState === 'complete') { window.setTimeout(warmImages, 400); }
     else { window.addEventListener('load', function () { window.setTimeout(warmImages, 400); }); }
 
-    var showSubmitted = /[?&]submitted=1(&|$)/.test(window.location.search);
-
     var forms = document.querySelectorAll('form[data-leadr]');
     for (var f = 0; f < forms.length; f++) {
-      initForm(forms[f], showSubmitted);
-    }
-
-    if (showSubmitted) {
-      var firstStatus = document.querySelector('.form-status.is-visible');
-      if (firstStatus) {
-        firstStatus.setAttribute('tabindex', '-1');
-        firstStatus.focus({ preventScroll: true });
-      }
+      initForm(forms[f]);
     }
   });
 
@@ -60,7 +50,9 @@
     return number.charAt(0) === '+' ? /^[1-9]\d{9,14}$/.test(digits) : /^1?\d{10}$/.test(digits);
   }
 
-  function initForm(form, showSubmitted) {
+  /* The thank-you message appears only when Vision confirms a request was saved, never from the address
+     (?submitted=1). Without JavaScript, Vision shows its own thank-you page. */
+  function initForm(form) {
     var pageField = form.querySelector('input[name="_page"]');
     if (pageField) { pageField.value = window.location.href; }
 
@@ -71,8 +63,6 @@
       status.textContent = text;
       status.className = 'form-status is-visible form-status--' + kind;
     }
-
-    if (showSubmitted && status) { setStatus('ok', OK_TEXT); }
 
     var name = form.elements.name;
     var phone = form.elements.phone;
