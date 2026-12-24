@@ -2,7 +2,7 @@
 
 Static marketing site (vanilla HTML/CSS/JS) for American Eagle Septic — septic tank
 pumping, cleaning and repair and grease trap pumping and cleaning for homes and
-businesses in Houston, Texas and everywhere within 80 miles.
+businesses in Houston, Texas and everywhere within 100 miles.
 
 ## Pages
 - `index.html` — home
