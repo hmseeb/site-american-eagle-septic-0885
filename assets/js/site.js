@@ -53,9 +53,6 @@
   /* The thank-you message appears only when Vision confirms a request was saved, never from the address
      (?submitted=1). Without JavaScript, Vision shows its own thank-you page. */
   function initForm(form) {
-    var pageField = form.querySelector('input[name="_page"]');
-    if (pageField) { pageField.value = window.location.href; }
-
     var status = form.parentNode.querySelector('.form-status');
 
     function setStatus(kind, text) {
@@ -103,19 +100,29 @@
         body: data,
         headers: { 'Accept': 'application/json' }
       }).then(function (response) {
-        return response.json().then(function (result) { return response.ok && result && result.ok === true; });
-      }).then(function (saved) {
-        if (saved) {
+        return response.json().then(function (result) {
+          /* a readable answer: saved only when Vision says ok:true, otherwise it did not send */
+          if (response.ok && result && result.ok === true) { return 'saved'; }
+          return 'rejected';
+        }, function () {
+          /* the answer could not be read, so we cannot tell whether it was saved */
+          return 'unknown';
+        });
+      }, function () {
+        /* the request never completed, so we cannot tell whether it was saved */
+        return 'unknown';
+      }).then(function (outcome) {
+        if (outcome === 'saved') {
           form.reset();
           setStatus('ok', OK_TEXT);
           if (status && typeof status.scrollIntoView === 'function') {
             status.scrollIntoView({ block: 'center', behavior: 'smooth' });
           }
+        } else if (outcome === 'rejected') {
+          setStatus('err', 'That did not send. Please call (346) 218-2590 and we will take your details.');
         } else {
-          throw new Error('rejected');
+          setStatus('err', 'We could not confirm your request was sent \u2014 it may have been saved. To be sure, please call (346) 218-2590.');
         }
-      }).catch(function () {
-        setStatus('err', 'That did not send. Please call (346) 218-2590 and we will take your details.');
       }).then(function () {
         sending = false;
         lock(false);
